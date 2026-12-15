@@ -77,7 +77,7 @@ public final class TESClientUtil {
         return entity.getBoundingBox().clip(cameraPos.subtract(angle.scale(100)), cameraPos.add(angle.scale(100)))
                 .orElseGet(() -> new Vec3(
 						entity.getX() - Mth.cos(angle.x) * entity.getBbWidth() * 0.5f,
-                        Mth.clamp(cameraPos.y, entity.getY(), entity.getY(1)),
+                        Math.clamp(cameraPos.y, entity.getY(), entity.getY(1)),
                         entity.getZ() - Mth.sin(angle.z) * entity.getBbWidth() * 0.5f));
     }
 

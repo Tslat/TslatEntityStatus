@@ -1,14 +1,13 @@
 package net.tslat.tslatentitystatus.api.client.object.renderhelper;
 
 import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import com.mojang.renderpearl.api.textures.FilterMode;
 import com.mojang.renderpearl.api.textures.GpuTextureView;
 import it.unimi.dsi.fastutil.floats.Float2FloatFunction;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.render.TextureSetup;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.gui.BlitRenderState;
@@ -47,7 +46,7 @@ public class TextureRenderHelper {
     TextureRenderHelper(Identifier texture) {
         this.texture = texture;
         this.sprite = null;
-        this.textureView = Minecraft.getInstance().getTextureManager().getTexture(texture).getTextureView();
+        this.textureView = Minecraft.getInstance().getTextureManager().getTexture(texture).textureView();
         this.uScale = 1f / this.textureView.getWidth(0);
         this.vScale = 1f / this.textureView.getHeight(0);
     }
@@ -55,7 +54,7 @@ public class TextureRenderHelper {
     TextureRenderHelper(TextureAtlasSprite sprite) {
         this.texture = sprite.atlasLocation();
         this.sprite = sprite;
-        this.textureView = Minecraft.getInstance().getTextureManager().getTexture(this.texture).getTextureView();
+        this.textureView = Minecraft.getInstance().getTextureManager().getTexture(this.texture).textureView();
         this.width = this.uWidth = sprite.contents().width();
         this.height = this.vHeight = sprite.contents().height();
         this.uScale = 1f / this.width;
@@ -170,19 +169,19 @@ public class TextureRenderHelper {
     }
 
     public void render(TESHudRenderContext renderContext, float x, float y) {
-        render(renderContext, RenderPipelines.GUI_TEXTURED, RenderTypes::entitySolid, x, y);
+        render(renderContext, GuiPipeline.TEXTURED, RenderTypes::entityCutout, x, y);
     }
 
-    public void render(TESHudRenderContext renderContext, RenderPipeline guiRenderPipeline, Function<Identifier, RenderType> renderTypeFunction, float x, float y) {
-        renderContext.forGui(args -> renderForHud(args, guiRenderPipeline, x, y))
+    public void render(TESHudRenderContext renderContext, GuiPipeline renderPipeline, Function<Identifier, RenderType> renderTypeFunction, float x, float y) {
+        renderContext.forGui(args -> renderForHud(args, renderPipeline, x, y))
                 .forInWorld(args -> renderInWorld(args, renderTypeFunction, x, y));
     }
 
     public void renderForHud(TESHudRenderContext.InGuiArgs args, float x, float y) {
-        renderForHud(args, RenderPipelines.GUI_TEXTURED, x, y);
+        renderForHud(args, GuiPipeline.TEXTURED, x, y);
     }
 
-    public void renderForHud(TESHudRenderContext.InGuiArgs args, RenderPipeline renderPipeline, float x, float y) {
+    public void renderForHud(TESHudRenderContext.InGuiArgs args, GuiPipeline renderPipeline, float x, float y) {
         if (ARGB.alpha(this.colour) == 0)
             return;
 

@@ -9,6 +9,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
+import net.minecraft.util.Brightness;
 import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.animal.equine.AbstractHorse;
@@ -118,6 +119,7 @@ public final class BuiltinHudElements {
 
 		final Minecraft mc = Minecraft.getInstance();
 		final boolean inWorldHud = renderContext.isInWorld();
+		final int light = inWorldHud ? renderContext.getPackedLight() : Brightness.FULL_BRIGHT.pack();
 		final int armour = tesRenderState.armour;
 		final float toughness = tesRenderState.armorToughness;
 		final float meleeDamage = tesRenderState.meleeDamage;
@@ -141,30 +143,30 @@ public final class BuiltinHudElements {
 			renderContext.translate((healthX + (heartsString == null ? 0 : mc.font.width(heartsString)) + 2) * -0.5f, 0, 0);
 
 		if (armour > 0)
-			TextureRenderHelper.ofSprite(TESTextures.STAT_ARMOUR).sized(9, 9).colour(colour).render(renderContext, armourX, 0);
+			TextureRenderHelper.ofSprite(TESTextures.STAT_ARMOUR).sized(9, 9).lightLevel(light).colour(colour).render(renderContext, armourX, 0);
 
 		if (toughness > 0)
-			TextureRenderHelper.ofSprite(TESTextures.STAT_TOUGHNESS).sized(9, 9).colour(colour).render(renderContext, toughnessX, 0);
+			TextureRenderHelper.ofSprite(TESTextures.STAT_TOUGHNESS).sized(9, 9).lightLevel(light).colour(colour).render(renderContext, toughnessX, 0);
 
 		if (meleeDamage > 0)
-			TextureRenderHelper.ofSprite(TESTextures.STAT_MELEE_DAMAGE).sized(9, 9).colour(colour).render(renderContext, meleeDamageX, 0);
+			TextureRenderHelper.ofSprite(TESTextures.STAT_MELEE_DAMAGE).sized(9, 9).lightLevel(light).colour(colour).render(renderContext, meleeDamageX, 0);
 
 		if (heartsString != null) {
-			TextureRenderHelper.ofSprite(Identifier.withDefaultNamespace("hud/heart/container")).sized(9, 9).colour(colour).render(renderContext, healthX, 0);
-			TextureRenderHelper.ofSprite(Identifier.withDefaultNamespace("hud/heart/full")).sized(9, 9).colour(colour).render(renderContext, healthX, 0);
+			TextureRenderHelper.ofSprite(Identifier.withDefaultNamespace("hud/heart/container")).sized(9, 9).lightLevel(light).colour(colour).render(renderContext, healthX, 0);
+			TextureRenderHelper.ofSprite(Identifier.withDefaultNamespace("hud/heart/full")).sized(9, 9).lightLevel(light).colour(colour).render(renderContext, healthX, 0);
 		}
 
 		if (armour > 0)
-			TextRenderHelper.of(armourString).colour(colour).style(inWorldHud ? config.inWorldHudStatsFontStyle() : config.hudStatsFontStyle()).submit(renderContext, armourX + 10, 1);
+			TextRenderHelper.of(armourString).lightLevel(light).colour(colour).style(inWorldHud ? config.inWorldHudStatsFontStyle() : config.hudStatsFontStyle()).submit(renderContext, armourX + 10, 1);
 
 		if (toughness > 0)
-			TextRenderHelper.of(toughnessString).colour(colour).style(inWorldHud ? config.inWorldHudStatsFontStyle() : config.hudStatsFontStyle()).submit(renderContext, toughnessX + 10, 1);
+			TextRenderHelper.of(toughnessString).lightLevel(light).colour(colour).style(inWorldHud ? config.inWorldHudStatsFontStyle() : config.hudStatsFontStyle()).submit(renderContext, toughnessX + 10, 1);
 
 		if (meleeDamage > 0)
-			TextRenderHelper.of(meleeDamageString).colour(colour).style(inWorldHud ? config.inWorldHudStatsFontStyle() : config.hudStatsFontStyle()).submit(renderContext, meleeDamageX + 10, 1);
+			TextRenderHelper.of(meleeDamageString).lightLevel(light).colour(colour).style(inWorldHud ? config.inWorldHudStatsFontStyle() : config.hudStatsFontStyle()).submit(renderContext, meleeDamageX + 10, 1);
 
 		if (heartsString != null)
-			TextRenderHelper.of(heartsString).colour(colour).style(inWorldHud ? config.inWorldHudStatsFontStyle() : config.hudStatsFontStyle()).submit(renderContext, healthX + 10, 1);
+			TextRenderHelper.of(heartsString).lightLevel(light).colour(colour).style(inWorldHud ? config.inWorldHudStatsFontStyle() : config.hudStatsFontStyle()).submit(renderContext, healthX + 10, 1);
 
 		renderContext.popMatrix();
 

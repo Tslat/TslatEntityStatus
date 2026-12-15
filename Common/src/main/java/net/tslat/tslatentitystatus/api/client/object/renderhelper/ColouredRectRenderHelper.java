@@ -1,11 +1,10 @@
 package net.tslat.tslatentitystatus.api.client.object.renderhelper;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.render.TextureSetup;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.gui.GuiElementRenderState;
 import net.minecraft.util.ARGB;
@@ -18,7 +17,7 @@ import org.jspecify.annotations.Nullable;
  * Factory-based class used for rendering coloured regions
  */
 public class ColouredRectRenderHelper {
-    private final RenderPipeline renderPipeline;
+    private final GuiPipeline renderPipeline;
     private float width = 16f;
     private float height = 16f;
     private int colour0 = 0xFFFFFFFF;
@@ -26,15 +25,15 @@ public class ColouredRectRenderHelper {
     private int colour2 = 0xFFFFFFFF;
     private int colour3 = 0xFFFFFFFF;
 
-    ColouredRectRenderHelper(RenderPipeline renderPipeline) {
+    ColouredRectRenderHelper(GuiPipeline renderPipeline) {
         this.renderPipeline = renderPipeline;
     }
 
     public static ColouredRectRenderHelper of() {
-        return of(RenderPipelines.GUI);
+        return of(GuiPipeline.DEFAULT);
     }
 
-    public static ColouredRectRenderHelper of(RenderPipeline renderPipeline) {
+    public static ColouredRectRenderHelper of(GuiPipeline renderPipeline) {
         return new ColouredRectRenderHelper(renderPipeline);
     }
 
@@ -130,9 +129,9 @@ public class ColouredRectRenderHelper {
         });
     }
 
-    record RenderState(RenderPipeline pipeline, TextureSetup textureSetup, Matrix3x2f pose, int x0, int y0, int x1, int y1, int colour1, int colour2, int colour3, int colour4,
+    record RenderState(GuiPipeline pipeline, TextureSetup textureSetup, Matrix3x2f pose, int x0, int y0, int x1, int y1, int colour1, int colour2, int colour3, int colour4,
                        @Nullable ScreenRectangle scissorArea, @Nullable ScreenRectangle bounds) implements GuiElementRenderState {
-        RenderState(RenderPipeline pipeline, TextureSetup textureSetup, Matrix3x2f pose, int x0, int y0, int x1, int y1, int colour1, int colour2, int colour3, int colour4,
+        RenderState(GuiPipeline pipeline, TextureSetup textureSetup, Matrix3x2f pose, int x0, int y0, int x1, int y1, int colour1, int colour2, int colour3, int colour4,
                     @Nullable ScreenRectangle scissorRegion) {
             this(pipeline, textureSetup, pose, x0, y0, x1, y1, colour1, colour2, colour3, colour4, scissorRegion, getBounds(x0, y0, x1, y1, pose, scissorRegion));
         }

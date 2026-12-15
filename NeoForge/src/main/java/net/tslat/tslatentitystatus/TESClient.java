@@ -25,7 +25,7 @@ public class TESClient {
     }
 
     private static void registerHudLayer(final RegisterGuiLayersEvent ev) {
-        ev.registerAbove(VanillaGuiLayers.EFFECTS, TESConstants.HUD_LAYER_ID, TESHud::submitHudRenderTasks);
+        ev.registerAbove(VanillaGuiLayers.EFFECTS, TESConstants.HUD_LAYER_ID, context -> TESHud.submitHudRenderTasks(context, context.deltaTracker()));
     }
 
     public static void sendServerboundPacket(MultiloaderPacket packet) {

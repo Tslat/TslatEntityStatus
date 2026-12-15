@@ -1,6 +1,6 @@
 package net.tslat.tslatentitystatus;
 
-import fuzs.forgeconfigapiport.forge.api.v5.NeoForgeConfigRegistry;
+import fuzs.forgeconfigapiport.forge.api.v6.NeoForgeConfigRegistry;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;

@@ -1,6 +1,7 @@
 package net.tslat.tslatentitystatus;
 
-import fuzs.forgeconfigapiport.fabric.api.v5.ConfigRegistry;
+import fuzs.forgeconfigapiport.fabric.api.v6.ConfigRegistry;
+import fuzs.forgeconfigapiport.fabric.fml.config.ModConfig;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.networking.v1.ClientConfigurationNetworking;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
@@ -9,7 +10,6 @@ import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.fabricmc.fabric.impl.client.rendering.hud.HudElementRegistryImpl;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.neoforged.fml.config.ModConfig;
 import net.tslat.tslatentitystatus.api.TESConfig;
 import net.tslat.tslatentitystatus.api.TESConstants;
 import net.tslat.tslatentitystatus.core.client.hud.TESHud;
@@ -22,7 +22,7 @@ public class TESClient implements ClientModInitializer {
 	public void onInitializeClient() {
 		ConfigRegistry.INSTANCE.register(TESConstants.MOD_ID, ModConfig.Type.CLIENT, TESConfig.init());
         //noinspection UnstableApiUsage
-        HudElementRegistryImpl.attachElementAfter(VanillaHudElements.MOB_EFFECTS, TESConstants.id("tes_hud"), TESHud::submitHudRenderTasks);
+        HudElementRegistryImpl.attachElementAfter(VanillaHudElements.MOB_EFFECTS, TESConstants.id("tes_hud"), context -> TESHud.submitHudRenderTasks(context, context.deltaTracker()));
 		ClientPlayConnectionEvents.DISCONNECT.register((_, _) -> TESConstants.PLATFORM.setSyncingEffects(false));
 	}
 

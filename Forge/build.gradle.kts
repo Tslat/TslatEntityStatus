@@ -9,8 +9,8 @@ plugins {
     alias(libs.plugins.forgegradle)
 }
 
-val modId           : String by project
-val modDisplayName  : String by project
+val modId           = project.property("modId") as String
+val modDisplayName  = project.property("modDisplayName") as String
 
 minecraft {
     rootProject.file("common/src/main/resources/META-INF/accesstransformer.cfg").takeIf { it.exists() }?.let {

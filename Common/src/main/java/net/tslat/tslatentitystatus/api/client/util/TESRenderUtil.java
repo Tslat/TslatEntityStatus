@@ -5,8 +5,8 @@ import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
@@ -63,7 +63,7 @@ public final class TESRenderUtil {
     ///
     /// Can be used as a visual colour gradiant or grading system
     public static int colourGradeForValue(double value) {
-        return Mth.hsvToArgb(Mth.clamp(0.35f * (float)value, 0, 0.35f), 1f, 1f, 255);
+        return Mth.hsvToArgb(Math.clamp(0.35f * (float)value, 0, 0.35f), 1f, 1f, 255);
     }
 
     /// Translate the given [PoseStack] to face the game camera
@@ -163,13 +163,13 @@ public final class TESRenderUtil {
                 barRight.lightLevel(packedLight);
         }
 
-        barLeft.render(renderContext, RenderPipelines.GUI_TEXTURED, RenderTypes::entityTranslucent, x, y);
+        barLeft.render(renderContext, GuiPipeline.TEXTURED, RenderTypes::entityTranslucent, x, y);
 
         if (barMiddle != null)
-            barMiddle.render(renderContext, RenderPipelines.GUI_TEXTURED, RenderTypes::entityTranslucent, x + 5, y);
+            barMiddle.render(renderContext, GuiPipeline.TEXTURED, RenderTypes::entityTranslucent, x + 5, y);
 
         if (barRight != null)
-            barRight.render(renderContext, RenderPipelines.GUI_TEXTURED, RenderTypes::entityTranslucent, x + 5 + midBarWidth, y);
+            barRight.render(renderContext, GuiPipeline.TEXTURED, RenderTypes::entityTranslucent, x + 5 + midBarWidth, y);
     }
 
     /// Render a statically-positioned view of a [LivingEntity] instance, optionally including the frame TES usually renders with
