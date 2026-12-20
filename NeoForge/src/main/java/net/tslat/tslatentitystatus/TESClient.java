@@ -6,10 +6,10 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
-import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.neoforged.neoforge.client.event.RegisterHudLayersEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
-import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+import net.neoforged.neoforge.client.gui.VanillaHudLayers;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import net.tslat.tslatentitystatus.api.TESConfig;
 import net.tslat.tslatentitystatus.api.TESConstants;
@@ -24,8 +24,8 @@ public class TESClient {
         modBus.addListener(TESClient::registerHudLayer);
     }
 
-    private static void registerHudLayer(final RegisterGuiLayersEvent ev) {
-        ev.registerAbove(VanillaGuiLayers.EFFECTS, TESConstants.HUD_LAYER_ID, context -> TESHud.submitHudRenderTasks(context, context.deltaTracker()));
+    private static void registerHudLayer(final RegisterHudLayersEvent ev) {
+        ev.registerAbove(VanillaHudLayers.EFFECTS, TESConstants.HUD_LAYER_ID, context -> TESHud.submitHudRenderTasks(context, context.deltaTracker()));
     }
 
     public static void sendServerboundPacket(MultiloaderPacket packet) {
